@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dmitry Weiner</title>
-<meta name="description" content="Dmitry Weiner, Senior Frontend Engineer (React, TypeScript, AI-native): Case Constructor (3D-printable PCB enclosures), Space Radar (a live space dashboard), Synesthesia (sound and image steered by you) and courses on web and Android development.">
+<meta name="description" content="Dmitry Weiner, Senior Frontend Engineer (React, TypeScript, AI-native): six 3D-printing tools on one kit, Space Radar (a live space dashboard), Synesthesia (sound and image steered by you), SDR Viewer (a radio watcher in the terminal), Hebrew apps and courses on web and Android development.">
 <meta property="og:title" content="Dmitry Weiner · Senior Frontend Engineer">
-<meta property="og:description" content="Senior Frontend Engineer · React, TypeScript · AI-native: Case Constructor, Space Radar, Synesthesia and courses on web and Android development.">
+<meta property="og:description" content="Senior Frontend Engineer · React, TypeScript · AI-native: 3D-printing tools, Space Radar, Synesthesia, SDR Viewer and courses on web and Android development.">
+<link rel="canonical" href="https://dmitryweiner.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,6 +148,7 @@
   .grad-syn { background: linear-gradient(90deg, var(--violet), var(--pink), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .grad-case { background: linear-gradient(90deg, #a5b4fc, #7dd3fc, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .grad-space { background: linear-gradient(90deg, #5eb1ff, #8fd0ff, #fab219); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-sdr { background: linear-gradient(90deg, var(--green), #22d3ee, #fde68a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
   .card {
     position: relative;
@@ -223,6 +225,17 @@
   .case-stage { background: radial-gradient(circle at 50% 40%, #142235, #070b12 75%); }
   .space-stage { background: radial-gradient(circle at 50% 50%, #0f2142, #05070d 72%); }
   .space-stage .stage-label { color: #8fd0ff; }
+  .sdr-stage { background: #04070b; }
+  .sdr-stage .stage-label { color: #6ee7b7; }
+
+  /* 3D-printing tools: six cards, the Case Constructor one first */
+  .kit-grid { display: grid; gap: 16px; margin-top: 44px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .kit-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .kit-grid { grid-template-columns: repeat(3, 1fr); } }
+  .kit-grid .card { display: flex; flex-direction: column; }
+  .kit-grid .card .links { margin-top: auto; padding-top: 18px; }
+  .kit-grid .lib { border-style: dashed; }
+  #case-constructor { scroll-margin-top: 24px; }
   .feature-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
   .feature-list li { display: flex; gap: 12px; color: #d6d0ee; }
   .feature-list li span:first-child { font-size: 20px; line-height: 1.4; }
@@ -237,6 +250,17 @@
     background: rgba(251, 191, 36, 0.12); color: var(--amber);
     border: 1px solid rgba(251, 191, 36, 0.3);
   }
+  .wide { display: grid; gap: 8px 32px; margin-top: 40px; }
+  @media (min-width: 760px) { .wide { grid-template-columns: 1.4fr 1fr; align-items: center; } }
+  .wide .tags, .wide .links { margin-top: 0; }
+  .wide .meta { display: grid; gap: 16px; }
+  .sub-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 56px 0 0; }
+  .sub-head h3 { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 3vw, 28px); margin: 0; letter-spacing: -0.01em; }
+  .quad { display: grid; gap: 16px; margin-top: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .quad { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .quad { grid-template-columns: repeat(4, 1fr); } }
+  .quad .card { display: flex; flex-direction: column; }
+  .quad .card .links { margin-top: auto; padding-top: 18px; }
   .course { padding: 30px; }
   .course .icon { font-size: 44px; }
 
@@ -268,7 +292,7 @@
     <h1>Dmitry<br>Weiner</h1>
     <p class="hero-lead">10+ years building production web applications in <b>React</b> and <b>TypeScript</b>. At Wix, helped build the department's core product, shipped in three visual editors. <b>AI-native</b>: I plan the work, set up the context and tests, and ship with Claude Code agents, reviewing every change.</p>
     <div class="cta">
-      <a class="btn primary" href="#case-constructor">✨ Explore projects</a>
+      <a class="btn primary" href="#maker-tools">✨ Explore projects</a>
       <a class="btn" href="https://github.com/dmitryweiner">GitHub ↗</a>
     </div>
   </div>
@@ -276,29 +300,84 @@
 </header>
 
 <main>
-  <!-- ================= Case Constructor ================= -->
-  <section id="case-constructor">
-    <div class="wrap split">
-      <div class="reveal">
-        <div class="stage case-stage">
-          <canvas id="enclosure" aria-label="Animated PCB enclosure opening and closing its lid" role="img"></canvas>
-          <div class="stage-label" id="enclosure-label">lid: assembled</div>
+  <!-- ================= 3D-printing tools ================= -->
+  <section id="maker-tools">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <div class="stage case-stage">
+            <canvas id="enclosure" aria-label="Animated PCB enclosure opening and closing its lid" role="img"></canvas>
+            <div class="stage-label" id="enclosure-label">lid: assembled</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="kicker">01 / 3D printing · 6 apps on one kit</p>
+          <h2>🖨️ <span class="grad-case">3D&#8209;printing tools</span></h2>
+          <p class="lead">Browser apps that go <b>from parameters to STL</b>: a case for a board, a vase, a mold, a sign. Set the numbers, watch the model change, download a file ready for the slicer.</p>
+          <ul class="feature-list">
+            <li><span>🧰</span><span>One shared kit, <b>maker-kit</b>: the controls panel, undo, presets, storage, the 3D view, STL export and the smoke harness</span></li>
+            <li><span>⚙️</span><span>The preview and the export share one CSG pipeline: manifold-3d (WASM) in a Web Worker</span></li>
+            <li><span>🏷️</span><span>A fix is made once in the kit with its test, and every app moves to the new tag</span></li>
+            <li><span>📴</span><span>Everything runs in the browser, offline included</span></li>
+          </ul>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">manifold-3d (WASM)</span><span class="tag">Web Workers</span><span class="tag">Vitest</span><span class="tag">Playwright</span></div>
         </div>
       </div>
-      <div class="reveal">
-        <p class="kicker">01 / electronics × 3D printing</p>
-        <h2>📦 <span class="grad-case">Case Constructor</span></h2>
-        <p class="lead">A case for your board, <b>from parameters to STL</b>. Pick a shape, put the boards in, choose where the lid goes and how it holds, and get the body and the lid laid out for 3D printing.</p>
-        <ul class="feature-list">
-          <li><span>🧩</span><span>35 boards in the catalog (Raspberry Pi, ESP32, Arduino, Orange Pi…) or your own, on standoffs or grooved rails</span></li>
-          <li><span>🔌</span><span>Openings for every connector, vents, a fan seat, battery cradles and holders</span></li>
-          <li><span>🔩</span><span>A lid on any face: snaps, screws, magnets or printed screws with a matching thread in the posts</span></li>
-          <li><span>⚙️</span><span>The preview and the export share one CSG pipeline: manifold-3d (WASM) in a Web Worker</span></li>
-        </ul>
-        <div class="tags"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">manifold-3d (WASM)</span><span class="tag">Web Workers</span><span class="tag">Vitest</span><span class="tag">Playwright</span></div>
-        <div class="links">
-          <a class="btn primary" href="https://dmitryweiner.github.io/case-constructor/">▶ Open Case Constructor</a>
-          <a class="btn" href="https://github.com/dmitryweiner/case-constructor">Source ↗</a>
+
+      <div class="kit-grid">
+        <div class="card reveal" id="case-constructor">
+          <div class="icon">📦</div>
+          <h3>Case Constructor</h3>
+          <p>An enclosure for a PCB: 35 boards in the catalog (Raspberry Pi, ESP32, Arduino…), openings for every connector, a lid on any face held by snaps, screws or magnets. Four languages, right-to-left Hebrew included.</p>
+          <div class="links">
+            <a class="btn primary" href="https://dmitryweiner.github.io/case-constructor/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/case-constructor">Source ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🏺</div>
+          <h3>ClayForm</h3>
+          <p>Parametric CAD for ceramics: pottery and slip-casting molds from real dimensions, with relief and roller-stamp patterns.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/clayform/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/clayform">Source ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🫖</div>
+          <h3>Cast Builder</h3>
+          <p>Slip-casting tooling from a ready STL: the master grown by the slip's shrinkage, silicone pour boxes for a plaster mold, slump and press molds.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/cast-builder/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/cast-builder">Source ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🏷️</div>
+          <h3>Plate Builder</h3>
+          <p>A flat plate (a door sign, a keychain, a pet tag, a medal) from images turned into relief, texts and holes.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/plate-builder/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/plate-builder">Source ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🌀</div>
+          <h3>MathSculpt</h3>
+          <p>Vases, bowls and tori from a stack of displacement formulas: spherical harmonics, noise, TPMS fields, the superformula.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/mathsculpt/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/mathsculpt">Source ↗</a>
+          </div>
+        </div>
+        <div class="card lib reveal">
+          <div class="icon">🧰</div>
+          <h3>maker-kit</h3>
+          <p>The shared kit: a source-only TypeScript package installed by a git tag. Its showcase shows every component in every state.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/maker-kit/">◳ Showcase</a>
+            <a class="btn" href="https://github.com/dmitryweiner/maker-kit">Source ↗</a>
+          </div>
         </div>
       </div>
     </div>
@@ -399,32 +478,96 @@
     </div>
   </section>
 
+  <!-- ================= SDR Viewer ================= -->
+  <section id="sdr-viewer">
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="stage sdr-stage">
+          <canvas id="waterfall" aria-label="Animated radio spectrum over a scrolling waterfall with signal bursts" role="img"></canvas>
+          <div class="stage-label" id="waterfall-label">433.05–434.79 MHz</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="kicker">04 / radio × terminal</p>
+        <h2>📡 <span class="grad-sdr">SDR Viewer</span></h2>
+        <p class="lead">A terminal app for the ClockworkPi uConsole with an RTL-SDR receiver: it watches the air and shows what you would otherwise miss, <b>when, where and how often</b> something was transmitted.</p>
+        <ul class="feature-list">
+          <li><span>🌊</span><span>A spectrum and waterfall, a strip of every channel found with its period, a panorama wider than the receiver's band</span></li>
+          <li><span>🗂️</span><span>Every detected signal kept in SQLite with its picture; alerts on your rules; a novelty detector for what is new at this time of day</span></li>
+          <li><span>✈️</span><span>Decoders: aircraft (ADS-B, its own decoder), ships, pagers, APRS, ISM sensors and broadcast RDS; Meshtastic nodes on one time axis</span></li>
+          <li><span>📦</span><span>Debian packages for amd64 and arm64</span></li>
+        </ul>
+        <div class="tags"><span class="tag">Rust</span><span class="tag">ratatui</span><span class="tag">rustfft</span><span class="tag">RTL-SDR</span><span class="tag">SQLite</span><span class="tag">protobuf</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://github.com/dmitryweiner/sdr-viewer">Source ↗</a>
+          <a class="btn" href="https://github.com/dmitryweiner/sdr-viewer/releases/latest">📦 Debian packages</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= More projects ================= -->
   <section id="more">
     <div class="wrap">
       <div class="reveal">
-        <p class="kicker">04 / more</p>
+        <p class="kicker">05 / more</p>
         <h2>🧩 More projects</h2>
       </div>
-      <div class="duo">
-        <div class="card reveal">
-          <div class="icon">🏺</div>
-          <h3>ClayForm</h3>
-          <p>Parametric CAD for ceramics: pottery and slip-casting molds from real dimensions, with relief and roller-stamp patterns, exported as STL for 3D printing.</p>
-          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">manifold-3d (WASM)</span></div>
-          <div class="links">
-            <a class="btn" href="https://dmitryweiner.github.io/clayform/">▶ Open</a>
-            <a class="btn" href="https://github.com/dmitryweiner/clayform">Source ↗</a>
-          </div>
-        </div>
-        <div class="card reveal">
+      <div class="card wide reveal">
+        <div>
           <div class="icon">🧠</div>
           <h3>Brain Trainer</h3>
           <p>12 mini-games for memory, attention, reaction and spatial thinking, with adaptive difficulty. An offline-first PWA in four languages, right-to-left Hebrew included.</p>
+        </div>
+        <div class="meta">
           <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PWA</span><span class="tag">i18n</span></div>
           <div class="links">
             <a class="btn" href="https://dmitryweiner.github.io/brain-trainer">▶ Play</a>
             <a class="btn" href="https://github.com/dmitryweiner/brain-trainer">Source ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-head reveal" id="hebrew">
+        <h3>🔤 Hebrew for Russian speakers</h3>
+        <span class="ru">interface in Russian</span>
+      </div>
+      <p class="lead reveal" style="margin-top:12px">Offline-first PWAs that install to the home screen.</p>
+      <div class="quad">
+        <div class="card reveal">
+          <div class="icon">📖</div>
+          <h3>Hebrew Dictionary</h3>
+          <p>The 10 000 most frequent words of film and series subtitles, with nikud, forms, roots and examples. Search by any form, by root or by sound.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/hebrew-dictionary/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/hebrew-dictionary">Source ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🏃</div>
+          <h3>Hebrew Verbs</h3>
+          <p>The 2 000 most frequent verbs through the present, past and future: nine games with spaced practice.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/hebrew-verbs/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/hebrew-verbs">Source ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🔢</div>
+          <h3>Misparim</h3>
+          <p>Numbers from 1 to 999 both ways, and telling the time from a clock face.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/misparim/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/misparim">Source ↗</a>
+          </div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">✍️</div>
+          <h3>Alef-bet</h3>
+          <p>The printed and handwritten letters in short games.</p>
+          <div class="links">
+            <a class="btn" href="https://dmitryweiner.github.io/alef-bet/">▶ Open</a>
+            <a class="btn" href="https://github.com/dmitryweiner/alef-bet">Source ↗</a>
           </div>
         </div>
       </div>
@@ -435,9 +578,9 @@
   <section id="courses">
     <div class="wrap">
       <div class="reveal">
-        <p class="kicker">05 / teaching</p>
+        <p class="kicker">06 / teaching</p>
         <h2>📚 Courses</h2>
-        <p class="lead">Full lecture courses I created and taught at Novosibirsk State University, with slides and exercises. <span class="ru">🇷🇺 in Russian</span></p>
+        <p class="lead">Full lecture courses I created and taught at Novosibirsk State University, with slides and exercises. <span class="ru">in Russian</span></p>
       </div>
       <div class="duo">
         <a class="card course reveal" href="https://github.com/dmitryweiner/web-lectures/blob/main/README.md">
@@ -445,14 +588,14 @@
           <div class="icon">🕸️</div>
           <h3>Web development</h3>
           <p>Frontend with React.js and backend with Node.js: from HTML basics to Redux and TypeScript.</p>
-          <div class="tags"><span class="ru">🇷🇺 RU</span><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Node.js</span><span class="tag">TypeScript</span></div>
+          <div class="tags"><span class="ru">RU</span><span class="tag">React</span><span class="tag">Redux</span><span class="tag">Node.js</span><span class="tag">TypeScript</span></div>
         </a>
         <a class="card course reveal" href="https://github.com/dmitryweiner/android-lectures/blob/master/README.md">
           <span class="arrow">↗</span>
           <div class="icon">🤖</div>
           <h3>Android development</h3>
           <p>Building Android apps in Kotlin, from the first activity onwards.</p>
-          <div class="tags"><span class="ru">🇷🇺 RU</span><span class="tag">Kotlin</span><span class="tag">Android</span></div>
+          <div class="tags"><span class="ru">RU</span><span class="tag">Kotlin</span><span class="tag">Android</span></div>
         </a>
       </div>
     </div>
@@ -948,6 +1091,154 @@
     });
 
     if (!reduced) rraf = requestAnimationFrame(drawRadar);
+  }
+
+  /* ---------- SDR Viewer: a spectrum over a scrolling waterfall ---------- */
+  const wc = document.getElementById("waterfall");
+  const wx = wc.getContext("2d");
+  const wlabel = document.getElementById("waterfall-label");
+  // the 433 MHz LPD band across BINS bins; the waterfall keeps ROWS rows, RATE of them a second
+  const BINS = 256, ROWS = 220, RATE = 32, F0 = 433.05, F1 = 434.79;
+  const bin = mhz => (mhz - F0) / (F1 - F0) * BINS;
+  const wf = document.createElement("canvas"); wf.width = BINS; wf.height = ROWS;
+  const wfx = wf.getContext("2d");
+  const line = wfx.createImageData(BINS, 1);
+  const pw = new Float32Array(BINS), avg = new Float32Array(BINS), hold = new Float32Array(BINS);
+  // noise floor → deep blue → teal → green → pale yellow
+  const wstops = [[0, [4, 7, 11]], [0.3, [12, 30, 70]], [0.55, [14, 116, 144]], [0.78, [52, 211, 153]], [1, [253, 230, 138]]];
+  const wlut = new Uint8ClampedArray(256 * 3);
+  for (let i = 0; i < 256; i++) {
+    const t = i / 255;
+    let j = 0;
+    while (j < wstops.length - 2 && t > wstops[j + 1][0]) j++;
+    const [t0, c0] = wstops[j], [t1, c1] = wstops[j + 1];
+    const k = (t - t0) / (t1 - t0);
+    for (let c = 0; c < 3; c++) wlut[i * 3 + c] = c0[c] + (c1[c] - c0[c]) * k;
+  }
+  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const PERIOD = 801, HOP = 150; // a sensor every 801 ms; a hopper changes channel every 150 ms
+  const bursts = [];
+  let lastEvent = "", lastEventAt = -1e9;
+
+  function peak(c, w, lvl) {
+    for (let b = Math.max(0, Math.floor(c - 3 * w)); b < Math.min(BINS, Math.ceil(c + 3 * w)); b++) {
+      const v = lvl * Math.exp(-(((b - c) / w) ** 2)) * (0.92 + Math.random() * 0.08);
+      if (v > pw[b]) pw[b] = v;
+    }
+  }
+  function event(text, t) {
+    if (t - lastEventAt < 900) return;
+    lastEventAt = t;
+    lastEvent = text;
+  }
+
+  function powerAt(t) {
+    for (let b = 0; b < BINS; b++) pw[b] = 0.1 + Math.random() * 0.08 + 0.025 * Math.sin(b * 0.06 + t * 0.0004);
+    // a steady carrier that wanders a little
+    peak(bin(434.42) + Math.sin(t * 0.0011) * 0.8, 5, 0.42 + 0.04 * Math.sin(t * 0.003));
+    // the periodic sensor
+    if (t % PERIOD < 70) { peak(bin(433.92), 1.8, 0.92); event(`433.920 MHz · every ${PERIOD} ms`, t); }
+    // the frequency hopper on the 25 kHz LPD channels
+    const slot = Math.floor(t / HOP);
+    if (hash(slot) < 0.6 && t % HOP < 90) {
+      const f = 433.075 + Math.floor(hash(slot + 0.5) * 69) * 0.025;
+      peak(bin(f), 1.3, 0.62 + hash(slot + 0.25) * 0.2);
+      event(`hopper · ${f.toFixed(3)} MHz`, t);
+    }
+    // now and then a wide burst somewhere
+    if (Math.random() < 0.004) bursts.push({ t0: t, len: 180 + Math.random() * 500, f: F0 + 0.1 + Math.random() * (F1 - F0 - 0.2) });
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const s = bursts[i];
+      if (t > s.t0 + s.len) { bursts.splice(i, 1); continue; }
+      peak(bin(s.f), 3.5, 0.75);
+      event(`new · ${s.f.toFixed(3)} MHz`, t);
+    }
+  }
+
+  function pushRow(t) {
+    powerAt(t);
+    const d = line.data;
+    for (let b = 0; b < BINS; b++) {
+      avg[b] = avg[b] * 0.55 + pw[b] * 0.45;
+      hold[b] = Math.max(hold[b] * 0.985, pw[b]);
+      const c = Math.min(255, (pw[b] * 255) | 0);
+      d[b * 4] = wlut[c * 3]; d[b * 4 + 1] = wlut[c * 3 + 1]; d[b * 4 + 2] = wlut[c * 3 + 2]; d[b * 4 + 3] = 255;
+    }
+    wfx.drawImage(wf, 0, 0, BINS, ROWS - 1, 0, 1, BINS, ROWS - 1);
+    wfx.putImageData(line, 0, 0);
+  }
+
+  function sizeWaterfall() {
+    const r = wc.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    wc.width = r.width * dpr; wc.height = r.height * dpr;
+  }
+  sizeWaterfall();
+
+  // fill the waterfall before it is first seen
+  let wclock = 0;
+  for (let i = 0; i < ROWS; i++) { wclock += 1000 / RATE; pushRow(wclock); }
+
+  let wfVisible = false, wraf = 0, wlast = 0;
+  new IntersectionObserver(([en]) => {
+    wfVisible = en.isIntersecting;
+    if (wfVisible && !wraf) wraf = requestAnimationFrame(drawWaterfall);
+  }).observe(wc);
+  addEventListener("resize", () => { sizeWaterfall(); if (reduced) drawWaterfall(0); });
+
+  function drawWaterfall(now) {
+    wraf = 0;
+    if (!wfVisible && !reduced) return;
+    if (!reduced) {
+      // rows by elapsed time, at most a screenful after a pause
+      if (!wlast) wlast = now;
+      const n = Math.min(ROWS, Math.floor((now - wlast) * RATE / 1000));
+      for (let i = 0; i < n; i++) { wclock += 1000 / RATE; pushRow(wclock); }
+      wlast += n * 1000 / RATE;
+    }
+    const w = wc.width, h = wc.height, top = h * 0.3, lw = Math.max(1, w / 420);
+    wx.clearRect(0, 0, w, h);
+
+    // the waterfall under the spectrum
+    wx.imageSmoothingEnabled = true;
+    wx.drawImage(wf, 0, top, w, h - top);
+    const fade = wx.createLinearGradient(0, h * 0.82, 0, h);
+    fade.addColorStop(0, "rgba(4,7,11,0)"); fade.addColorStop(1, "rgba(4,7,11,0.85)");
+    wx.fillStyle = fade; wx.fillRect(0, h * 0.82, w, h * 0.18);
+
+    // the spectrum: grid, frequency marks, peak hold and the live trace
+    wx.fillStyle = "#04070b"; wx.fillRect(0, 0, w, top);
+    wx.lineWidth = lw;
+    wx.strokeStyle = "rgba(110,231,183,0.08)";
+    wx.beginPath();
+    for (let k = 1; k < 4; k++) { const y = top * k / 4; wx.moveTo(0, y); wx.lineTo(w, y); }
+    wx.stroke();
+    wx.font = `${Math.round(10 * lw)}px "JetBrains Mono", monospace`;
+    wx.fillStyle = "rgba(110,231,183,0.45)";
+    wx.strokeStyle = "rgba(110,231,183,0.12)";
+    for (const f of [433.5, 434, 434.5]) {
+      const x = bin(f) / BINS * w;
+      wx.beginPath(); wx.moveTo(x, 0); wx.lineTo(x, h); wx.stroke();
+      wx.fillText(f.toFixed(1), x + 4 * lw, 14 * lw);
+    }
+    const ys = v => top - 4 * lw - Math.min(1, v) * (top - 22 * lw);
+    wx.strokeStyle = "rgba(253,230,138,0.35)";
+    wx.beginPath();
+    for (let b = 0; b < BINS; b++) { const x = (b + 0.5) / BINS * w; b ? wx.lineTo(x, ys(hold[b])) : wx.moveTo(x, ys(hold[b])); }
+    wx.stroke();
+    const area = wx.createLinearGradient(0, 0, 0, top);
+    area.addColorStop(0, "rgba(52,211,153,0.35)"); area.addColorStop(1, "rgba(52,211,153,0.02)");
+    wx.beginPath(); wx.moveTo(0, top);
+    for (let b = 0; b < BINS; b++) wx.lineTo((b + 0.5) / BINS * w, ys(avg[b]));
+    wx.lineTo(w, top); wx.closePath();
+    wx.fillStyle = area; wx.fill();
+    wx.strokeStyle = "rgba(110,231,183,0.9)"; wx.lineWidth = lw * 1.2;
+    wx.beginPath();
+    for (let b = 0; b < BINS; b++) { const x = (b + 0.5) / BINS * w; b ? wx.lineTo(x, ys(avg[b])) : wx.moveTo(x, ys(avg[b])); }
+    wx.stroke();
+    wx.fillStyle = "rgba(110,231,183,0.25)"; wx.fillRect(0, top - lw, w, lw);
+
+    wlabel.textContent = lastEvent || "433.05–434.79 MHz";
+    if (!reduced) wraf = requestAnimationFrame(drawWaterfall);
   }
 
   /* ---------- reveal on scroll ---------- */
