@@ -51,6 +51,8 @@ repository (served at `/dmitryweiner/`) to its own user-site repository
    `prefers-reduced-motion`.
 10. Hebrew apps on the page: a sub-block with four cards and the RU mark,
     as the courses have. Why: their interface is Russian only.
+    The mark is text only, no flag emoji, on the courses too (asked
+    midway: some readers react badly to the flag).
 11. The page stays one static HTML file, no Vite/TS/tests: an exception to
     `~/projects/AGENTS.md`, recorded in this repository's `AGENTS.md`.
     Why: a single hand-made page with no logic worth unit tests. Deploy via
