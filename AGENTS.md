@@ -8,8 +8,7 @@ two list the same projects and are updated together.
 
 - One static `index.html` with inline CSS and JS: no Vite, TypeScript,
   linters or unit tests, no i18n (English only), no PWA. Why: a single
-  hand-made page with no logic worth testing (plan of 2026-12-21,
-  decision 11).
+  hand-made page with no logic worth testing.
 - No license file: personal content.
 
 ## Invariants
@@ -27,7 +26,3 @@ two list the same projects and are updated together.
 
 Open `index.html` in a browser at a phone width (390 px) and a desktop
 width, once with reduced motion emulated. No build step.
-
-## Plans
-
-- [2026-12-21 New projects and the move here](plans/2026-12-21-showcase-move-and-new-projects.md)
